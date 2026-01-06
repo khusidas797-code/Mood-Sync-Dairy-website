@@ -1,0 +1,79 @@
+*{
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    text-decoration: none;
+
+}  
+body{
+    justify-content: center;
+    text-align: center;
+    display: grid;
+    font-family: Arial,sans-serif;
+    background-color:#f0ead6;
+    color: black;
+}
+h1{
+    text-align: center;
+    font-style: bold;
+    font-weight: normal;
+    padding-bottom:20px;
+    margin-top: 30px;
+    font-size: 28px;
+    text-decoration: underline;
+}
+.mood-container{
+    display: grid;
+    text-align: center;
+    box-sizing: border-box;
+    border-bottom: #6e6e6e;
+    gap: 20px;    
+    margin:0 auto;
+    width: 70%;
+    max-width: 400px;
+    padding: 30px;
+}
+.mood-box{
+    width: 100%;
+    text-align: center;
+    padding:20px;
+    border-radius: 15px;
+    background-color:white ;
+    font-size: 20px;
+    transition: 0.3s;
+}
+.happy{
+    text-align: center;
+    background:#ffdd00;
+    color: black;
+}
+.calm{
+    text-align: center;
+    background: #00ffff;
+    color: black;
+}
+.relaxed{
+    text-align: center;
+    background: #ff0033;
+    color:white;
+}
+.energetic{
+    text-align: center;
+    background: #ff7f50;
+    color: black;
+}
+.sad{
+    text-align: center;
+    background: #8faecd;
+    color:white;
+}
+.angry{
+    text-align: center;
+    background: #ff0000;
+    color:white;
+}
+.tired{
+    text-align: center;
+    background: #6e6e6e;
+    color:white;
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>past Diary Records</title>
+    <link rel="stylesheet"href="style5.css">
+</head>
+<body>
+    <h2>Notes</h2>
+    <div id="diaryList"></div>
+<script>
+    const diaryList = document.getElementById("diaryList");
+    const user= localStorage.getItem("loggedInUser");
+
+    if(!user){
+        diaryList.innerHTML = "<p>no user Logged in</p>";
+    }
+    else{
+        diaryList.innerHTML = `<p>welcome, ${user}</p>`;
+        let entries = JSON.parse(localStorage.getItem("pastDiary")) || [];
+        entries = entries.filter(entry => entry.user === user);
+
+    function saveEntries() {
+        let allEntries = JSON.parse(localStorage.getItem("pastDiary")) || [];
+        allEntries = allEntries.filter(e => e.user !== user);
+        localStorage.setItem("pastDiary", JSON.stringify([...allEntries, ...entries]));
+    }
+
+        function renderNotes(){
+            diaryList.innerHTML =`<p>welcome,${user}</p>`;
+
+            if (entries.length === 0) {
+                diaryList.innerHTML += "<p>No saved data found</p>";
+                return;
+            }
+        entries.slice().reverse().forEach(entry => {
+            const card = document.createElement("div");
+            card.className="note-card";
+            card.innerHTML = `
+                <h3>${entry.title || "My Dairy"}</h3>
+                <p><strong>Mood:</strong> ${entry.mood}</p>
+                <p class="note-text">${entry.text}</p>
+                <p class="quote"><em>${entry.quote}</em></p>
+                <small>${entry.date}</small>
+                <div class="action" style="display:none;">
+                    <button class="edit-btn">+</button>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            `;
+            card.addEventListener("click",() =>{
+                document.querySelectorAll(".action").forEach(a => a.style.disply = "none");
+                card.querySelector(".action").style.disply="block";
+            });
+
+            card.querySelector(".edit-btn").addEventListener("click",e => {
+                e.stopPropagation();
+                const newText = prompt("Edit your note:",enter.text);
+                if(newText !== null && newText.trim()!==""){
+                    entry.text = newText;
+                    entry.date = new Date().toLocaleString();
+                    saveEntries();
+                    renderNotes();
+                }
+            });
+
+            card.querySelector(".delete-btn").addEventListener("click",e => {
+                e.stopPropagation();
+                
+                if(confirm("Are you sure you want to delete this note?")){
+                    const realIndex=entries.length-1-index;
+                    entries.splice(realIndex,1);
+                    saveEntries();
+                    renderNotes();
+                }
+            });
+            diaryList.appendChild(card);
+        });
+    }
+    renderNotes();
+}
+</script>
+</body>
+</html>
+    

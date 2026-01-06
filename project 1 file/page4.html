@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood color page</title>
+    <link rel="stylesheet"href="style4.css">
+</head>
+<body>
+    <div class="container">
+        <h2 id="MoodName"></h2>
+        <p id="quoteText" class="quote"></p>
+    </div>    
+    <textarea class="title" placeholder="click here to add title...."></textarea>
+    <textarea class="notes" placeholder="write about your day...."></textarea>
+    <div class="save-container">
+        <button type="button" onclick="saveDiary()">Save Note</button>
+    </div>
+<script>
+    const user=localStorage.getItem("LoggedInUser");
+    if(!user){
+        alert("please login first")
+        window.location.href="page1.html";
+    }
+    const params=new
+    URLSearchParams(window.location.search);
+    const mood=localStorage.getItem("selectedMood")||"moods";
+    console.log("mood recived:",mood);
+    const moodsetting={
+        happy:{background:"#ffdd00",color:"black"},
+        calm:{background:"#00ffff",color:"black"},
+        relaxed:{ background:"#ff0033" ,color:"white"},
+        energetic:{background:"#ff7f50",color:"black"},
+        sad:{background:"#8faecd",color:"white"},
+        angry:{background:"#ff0000",color:"white"},
+        tired:{background:"#6e6e6e",color:"white"}
+    };
+    const quotes =
+    {
+        happy:[
+            "Happiness looks good on you!",
+            "Feel this Joy deeply-you earned it."
+        ],
+        calm:[
+            "Stay in this moment;peace looks beautiful on you.",
+            "You are exactly where you need to be."
+        ],
+        relaxed:[
+            "Let your mind rest - your energy will return stronger.",
+            "Breathe.....everything is unfolding gently for you."
+        ],
+        energetic:[
+            "Use this energy - you are unstoppable today.",
+            "When you feel powerful,the world opens for you."
+        ],
+        sad:[
+            "It's okay to feel low - Brighter days are closer than you think.",
+            "Take a deep breath. You are stronger than you think.",
+            "Every storm runs out of rain."
+        ],
+        angry:[
+            "Breath before you react - peace is also power.",
+            "Pause.Don't let anger decide what your heart doesn't want."
+        ],
+        tired:[
+            "rest is strength too-you are allowed to slow down.",
+            "You have handeled so much.Take a breath,recharge,continue."
+        ]
+    };
+    if(mood&&moodsetting[mood]){
+        document.body.style.background=moodsetting[mood].background;
+        document.body.style.color=moodsetting[mood].color;
+        document.getElementById("MoodName").textContent=mood.charAt(0).toUpperCase()+mood.slice(1);
+    }
+    if(mood&&quotes[mood]){
+        const quoteElement=document.getElementById("quoteText");
+        const moodQuotes=quotes[mood];
+        quoteElement.innerHTML= `
+        ${moodQuotes[0]}<br><br>
+        ${moodQuotes[1]}`;
+    }
+    else{
+        document.getElementById("quoteText").innerText="please select a mood on page3."
+    }
+    function saveDiary(){
+        let allNotes=JSON.parse(localStorage.getItem("pastDiary"))||[];
+        const entry={
+            user:user,
+            title:document.querySelector(".title").value,
+            text:document.querySelector(".notes").value,
+            mood:mood,
+            quote: document.getElementById("quoteText").innerText,
+            date:new Date().toLocaleString()
+    };
+    allNotes.push(entry);
+    localStorage.setItem("pastDiary", JSON.stringify(allNotes));
+    document.querySelector(".title").value="";
+    document.querySelector(".notes").value="";
+    
+    window.location.href="page5.html";
+    }
+</script>
+</body>
+</html> 

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hear choose your Mood</title>
+    <link rel="stylesheet"href="style3.css">
+</head>
+<body>
+    <h1> Hear choose your Mood </h1>
+    <div class="mood-container">
+        <div class="mood-box happy" onclick="setMood('happy')">Happy 😊</div>
+        <div class="mood-box calm" onclick="setMood('calm')">Calm 😌</div>
+        <div class="mood-box relaxed" onclick="setMood('relaxed')">Relaxed 😴</div>
+        <div class="mood-box energetic" onclick="setMood('energetic')">Energetic ⚡</div>
+        <div class="mood-box sad" onclick="setMood('sad')">Sad 😢</div>
+        <div class="mood-box angry" onclick="setMood('angry')">Angry 😡</div>
+        <div class="mood-box tired" onclick="setMood('tired')">Tired 😪</div>
+    </div>
+    <script>
+    function setMood(mood){
+        console.log("mood selected:",mood);
+        localStorage.setItem("selectedMood",mood);
+        window.location.href = "page4.html?mood="+ mood;
+    }
+    </script>
+</body>
+</html>

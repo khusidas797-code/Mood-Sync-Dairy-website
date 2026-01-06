@@ -1,0 +1,38 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background-color:seashell;
+}
+.h2{
+    font-size: 28px;
+    box-sizing: border-box;
+    background-color: aliceblue;
+}
+.h3{
+    font-size: large;
+    font-weight: 24px;
+    box-sizing: border-box;
+    border-radius: 10px;
+}
+.card{
+    box-sizing: border-box;
+    border-radius: 8px;
+    background:blanchedalmond;
+    padding: 15px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+.actions{
+    margin-top: 8px;
+}
+.action button{
+    margin-right: 8px;
+    padding: 4px 10px;
+    cursor: pointer;
+}
